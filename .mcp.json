@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "weather":       { "command": ".venv/bin/python", "args": ["weather_server.py"] },
+    "calendar":      { "command": ".venv/bin/python", "args": ["calendar_server.py"] },
+    "travel-policy": { "command": ".venv/bin/python", "args": ["travel_policy_server.py"] }
+  }
+}

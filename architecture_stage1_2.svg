@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" role="img">
+<title>MCP 데모 1, 2단계 구성도</title>
+<desc>사용자 질문이 Claude를 거쳐 weather, calendar, travel-policy 서버의 도구를 호출하고 결과로 답변하는 구조</desc>
+<style>
+  :root { --bg:#FFFFFF; --fg:#2C2C2A; --line:#5F5E5A; --legend:#F1EFE8; --legend-line:#B4B2A9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1F1E1D; --fg:#F1EFE8; --line:#B4B2A9; --legend:#2C2C2A; --legend-line:#5F5E5A; }
+  }
+  text { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: var(--fg); }
+  .th { font-size: 14px; font-weight: 500; }
+  .ts { font-size: 12px; }
+  .arr { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .purple rect { fill:#EEEDFE; stroke:#534AB7; }
+  .purple .th { fill:#3C3489; } .purple .ts { fill:#534AB7; }
+  .teal rect { fill:#E1F5EE; stroke:#0F6E56; }
+  .teal .th { fill:#085041; } .teal .ts { fill:#0F6E56; }
+  .gray rect { fill:#F1EFE8; stroke:#5F5E5A; }
+  .gray .th { fill:#444441; } .gray .ts { fill:#5F5E5A; }
+  .legend { fill: var(--legend); stroke: var(--legend-line); stroke-width: 0.5; }
+  @media (prefers-color-scheme: dark) {
+    .purple rect { fill:#3C3489; stroke:#AFA9EC; } .purple .th { fill:#CECBF6; } .purple .ts { fill:#AFA9EC; }
+    .teal rect { fill:#085041; stroke:#5DCAA5; } .teal .th { fill:#9FE1CB; } .teal .ts { fill:#5DCAA5; }
+    .gray rect { fill:#444441; stroke:#B4B2A9; } .gray .th { fill:#D3D1C7; } .gray .ts { fill:#B4B2A9; }
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="680" height="440" fill="var(--bg)"/>
+
+<g class="gray">
+  <rect x="20" y="140" width="100" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="70" y="160" text-anchor="middle" dominant-baseline="central">사용자</text>
+  <text class="ts" x="70" y="178" text-anchor="middle" dominant-baseline="central">질문 입력</text>
+</g>
+<line x1="120" y1="156" x2="228" y2="156" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="174" y="144" text-anchor="middle">질문</text>
+<line x1="228" y1="182" x2="122" y2="182" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="174" y="202" text-anchor="middle">최종 답변</text>
+
+<g class="purple">
+  <rect x="230" y="40" width="190" height="256" rx="12" stroke-width="0.5"/>
+  <text class="th" x="325" y="68" text-anchor="middle" dominant-baseline="central">Claude Code + 모델</text>
+  <text class="ts" x="325" y="90" text-anchor="middle" dominant-baseline="central">설명과 스키마만 봄</text>
+  <text class="ts" x="246" y="130" dominant-baseline="central">1 시작 시 도구 목록 수집</text>
+  <text class="ts" x="246" y="166" dominant-baseline="central">2 description 보고 선택</text>
+  <text class="ts" x="246" y="202" dominant-baseline="central">3 tools/call 로 호출</text>
+  <text class="ts" x="246" y="238" dominant-baseline="central">4 결과를 종합해 답변</text>
+</g>
+
+<g class="teal">
+  <rect x="500" y="40" width="150" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="575" y="60" text-anchor="middle" dominant-baseline="central">weather</text>
+  <text class="ts" x="575" y="78" text-anchor="middle" dominant-baseline="central">get_forecast</text>
+</g>
+<g class="teal">
+  <rect x="500" y="140" width="150" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="575" y="160" text-anchor="middle" dominant-baseline="central">calendar</text>
+  <text class="ts" x="575" y="178" text-anchor="middle" dominant-baseline="central">list_events</text>
+</g>
+<g class="teal">
+  <rect x="500" y="240" width="150" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="575" y="260" text-anchor="middle" dominant-baseline="central">travel-policy</text>
+  <text class="ts" x="575" y="278" text-anchor="middle" dominant-baseline="central">estimate_expense</text>
+</g>
+
+<line x1="420" y1="60" x2="498" y2="60" class="arr" marker-end="url(#arrow)"/>
+<line x1="498" y1="76" x2="422" y2="76" class="arr" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<line x1="420" y1="160" x2="498" y2="160" class="arr" marker-end="url(#arrow)"/>
+<line x1="498" y1="176" x2="422" y2="176" class="arr" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<line x1="420" y1="260" x2="498" y2="260" class="arr" marker-end="url(#arrow)"/>
+<line x1="498" y1="276" x2="422" y2="276" class="arr" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+<rect class="legend" x="20" y="326" width="630" height="94" rx="8"/>
+<text class="th" x="40" y="348" dominant-baseline="central">1단계 "부산 날씨"</text>
+<text class="ts" x="190" y="348" dominant-baseline="central">weather 1개만 호출 (위쪽 화살표 쌍)</text>
+<text class="th" x="40" y="374" dominant-baseline="central">2단계 "출장 준비"</text>
+<text class="ts" x="190" y="374" dominant-baseline="central">3개 서버를 모두 호출한 뒤 종합</text>
+<text class="ts" x="40" y="402" dominant-baseline="central">실선 화살표 = tools/call 요청, 점선 화살표 = 결과(JSON) 반환</text>
+</svg>

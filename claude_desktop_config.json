@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "python3",
+      "args": ["/절대경로/mcp-demo/weather_server.py"]
+    },
+    "calendar": {
+      "command": "python3",
+      "args": ["/절대경로/mcp-demo/calendar_server.py"]
+    },
+    "travel-policy": {
+      "command": "python3",
+      "args": ["/절대경로/mcp-demo/travel_policy_server.py"]
+    }
+  }
+}
